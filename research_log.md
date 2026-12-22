@@ -3,7 +3,11 @@ I will describe here the process chronologically of my questioning, the attempts
 if there is. There will be links to the jupyter files describing the code and computing of the analysis. I will use a system of tags to find easily some things in the text and will put them below.
 
 # tags
-
+<!--equations-->
+<!--num-->
+<!--questions-->
+<!--sources-->
+<!--approx-->
 # start of the log
 
 ## 08/12/2026
@@ -27,3 +31,50 @@ et on obtient le champs de vitesses au court du temps. Champ qui contient les on
 d'autres idées sont nécessaires il faut fouiller. 
 
 De toutes façon, soit il faut créer un modèle de circulation 3D à faible résolution, soit un modèle 1D de quelque chose. Je pense qu'un modèle 1D serait sympathique pour commencer. 
+
+## 22/12/2026
+Recap :
+Définition du modèle en modèle de transport de matière offline
+Les objectifs sont :
+- Calculer du transport de matière eulérien à partir de champs de vitesses récupérés.
+- pouvoir s'adapter à plusieurs catégories de modèles différents et pourquoi pas des observations
+- orientation plutôt haute résolution / régionale
+- Focus océan
+- langage Python ET Fortran
+
+Comment faire ? Il faut répondre aux questions suivantes :
+1) Equations du transport et approximations associées (étiquette equations)
+2) Schémas numériques à utiliser (étiquette num)
+3) formatage des données
+4) architecture du code
+
+pour le 4) l'idée pour l'instant est d'avoir un fichier main.py qui lance les instructions chronlogiquement en faisant appel à des sous fonctions type : fileread puis compute dans une boucle de t, puis save. Le tout en ayant initialisé des paramètres via un portail utilisateur qui peut être un autre fichier py. Les fonctions consommatrices de ressources seront en Fortran.
+
+<!--questions-->
+Faut il utiliser une boucle temporelle ?
+
+Fondations physiques : <!--equations-->
+Voir partie 1.2.3 Vallis (A general continuity equation)
+On part de l'évolution temporelle d'un volume dV : 
+$$\frac{D \Delta V}{Dt} = \Delta V div u$$ ...
+
+Il faut que notre équation aux dérivées partielles vérifie le théorême de cauchy - Lipschitz afin d'assurer l'unicité de la solution. 
+(rappel ce n'est pas la même chose que le problème de cauchy ou il s'agit de trouver une solution particulière avec CI déterminées)
+PE c'est la même chose au final ? <!--questions-->
+Anyway il s'agit de dire que la dérivée de la fonction décrivant notre EDP est bornée sur I défini sur R. On va admettre que oui ca on fait pas d'opérations bizarre et on considère des grandeurs physiques.<!--approx-->
+
+
+Premiers pas sur les schémas :<!--num-->
+
+Comment numériser une EDP ? Donc une ED avec plusieurs variables (temporelle et spatiales)<!--questions-->
+Il faut utiliser des méthodes particulières qui effectuent des pas dans toutes les directions 
+- différences finies
+- éléments finis
+- volumes finis (conservatif)
+
+Prochains objectifs : 
+- Lire sur les méthodes (notamment volumes finis) cours de frederic hourdin
+- déterminer un moyen de l'appliquer à notre équation
+
+<!--sources--> 
+Source : Pr Laurent Dumas cours sur les EDO,wikipedia cauchy lipschitz, wiki num methods for PDE
