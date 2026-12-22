@@ -58,6 +58,12 @@ Voir partie 1.2.3 Vallis (A general continuity equation)
 On part de l'évolution temporelle d'un volume dV : 
 $$\frac{D \Delta V}{Dt} = \Delta V div u$$ ...
 
+notre équation est :
+$$ \frac{D \phi}{Dt} = - \phi divu + Q
+avec Q le flux net des processus non conservatifs en C/ temps / volume. 
+
+en fait cela revient à considérer $\frac{D \phi}{Dt} = Q$ avec l'équation de continuite de la masse $ \frac{D \rho}{Dt} + \rho divu = 0 $
+
 Il faut que notre équation aux dérivées partielles vérifie le théorême de cauchy - Lipschitz afin d'assurer l'unicité de la solution. 
 (rappel ce n'est pas la même chose que le problème de cauchy ou il s'agit de trouver une solution particulière avec CI déterminées)
 PE c'est la même chose au final ? <!--questions-->
