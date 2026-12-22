@@ -84,4 +84,4 @@ Prochains objectifs :
 - déterminer un moyen de l'appliquer à notre équation
 
 <!--sources--> 
-Source : Pr Laurent Dumas cours sur les EDO,wikipedia cauchy lipschitz, wiki num methods for PDE
+Source : Pr Laurent Dumas cours sur les EDO,wikipedia cauchy lipschitz, wiki num methods for PDE, MNI cours partie MN, Vallis.
