@@ -85,3 +85,25 @@ Prochains objectifs :
 
 <!--sources--> 
 Source : Pr Laurent Dumas cours sur les EDO,wikipedia cauchy lipschitz, wiki num methods for PDE, MNI cours partie MN, Vallis.
+
+## 31/12/2026
+
+<!--num--><!--approx-->
+Quand on utilise les différences finies pour numériser une équation, il faut séparer le schéma temporel du schéma spatial. En schéma temporel, on se rapporte au problème d'intégration d'une
+Equation différentielle ordinaire et on peut séparer les schéma en implicite, explicite et centré et d'ordre plus ou moins grand. Explicite veut dire qu'on calcul le terme suivant grâce
+à des données qu'on possède déjà (c'est le schéma logique)(Euler explicite). Implicite veut dire qu'on inverse le sens du dévelopepment limité et qu'on doit résoudre une équation afin d'avoir les données nécessaires pour calculer le terme suivant (cela nécessite des étapes de calcul en plus mais montre une plus grande stabilité)(Euler implicite). Centré veut dire qu'on utilise un intervalle de deux pas de temps et une évaluation de la fonction différentielle au centre de cet interval (exemple : schéma leap frog). 
+
+En schéma spatial il s'agit de calculer le plus précisément possible les termes de gradient et de flux. Nous utiliserons des schémas centrés d'ordre 1.
+<!--approx-->
+Afin de commencer nos essais et minimiser la quantité de calcul à faire nous allons nous concentrer sur un schéma final d'ordre 1. Nous avons donc Euler explicite en temporel et centré en spatial. Par la suite, on essaiera d'utiliser des schémas d'ordre supérieur et en volume fini. Cela permettra d'assurer plus de stabilité mais ajoute de la diffusion. On néglige aussi pour l'instant les termes non conservatifs Q.
+
+L'équation numérisée est : 
+
+$$\Phi_{ijk}^{n+1} = \Phi_{ijk}^{n} + g(n,i,j,k)$$
+
+$$g(n,i,j,k) = - 1/2 . \omega^{n}_{ijk} . \overrightarrow{\nabla}(\Phi_{ijk}^{n}) . \overrightarrow{\Delta l}$$
+
+$$\omega^{n}_{ijk} = \overrightarrow{u_{ijk}^{n}} . \overrightarrow{(1/\Delta l)}_{ijk}^{n} . dt$$
+
+
+
